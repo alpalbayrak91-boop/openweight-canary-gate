@@ -205,7 +205,8 @@ class AlpLabProductMicroEngines:
 
 class TestV43Suite(unittest.TestCase):
     def test_zero_0x24(self) -> None:
-        self.assertNotIn(0x24, open(__file__, "rb").read())
+        with open(__file__, "rb") as fh:
+            self.assertNotIn(0x24, fh.read())
 
     def test_heabsy_and_lebrel_filters(self) -> None:
         r = MultiProviderZDRRouter()
