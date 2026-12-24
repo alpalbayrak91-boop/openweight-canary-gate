@@ -2,13 +2,14 @@
 """
 GizliOda v4.3 ve AlpLab Birlesik Urun Cekirdegi (Dalga 2 Sentezi - 28 Kasim 2026)
 KURAL-3: Sifir 0x24 bayti (yalnizca USD, EUR, TRY).
-KURAL-8: Kisisel ve ebeveyn hesaplara sifir dokunus.
+Kapali hedef listesi OPENWEIGHT_FORBIDDEN_TARGETS ortam degiskeniyle genisletilir (virgulle ayrilir).
 """
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
 import math
+import os
 import threading
 import time
 import unittest
@@ -81,7 +82,9 @@ class CircuitBreaker:
 
 
 class MultiProviderZDRRouter:
-    FORBIDDEN_TARGETS = ("agy:ana", "alpalbayrak91@gmail.com", "mstteknolojiurunleri@gmail.com", "mevludealbayrak775@gmail.com", ":9301")
+    FORBIDDEN_TARGETS = ("agy:ana", ":9301") + tuple(
+        item.strip().lower() for item in os.environ.get("OPENWEIGHT_FORBIDDEN_TARGETS", "").split(",") if item.strip()
+    )
 
     def __init__(self, routes: Tuple[ProviderRoute, ...] = DEFAULT_ROUTES) -> None:
         self.routes = {r.route_id: r for r in routes}
